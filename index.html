@@ -141,7 +141,7 @@ ORDER BY mes</code></pre>
 
 <section class="banda" id="tablero">
   <h2>El tablero que sale de esos datos</h2>
-  <p class="intro">Elige canal y periodo: cambian las cifras, las gráficas, la tabla y la consulta SQL que las produce. Los datos son simulados y no pertenecen a ninguna empresa.</p>
+  <p class="intro">Elige canal y periodo para cambiar las cifras, las gráficas y la consulta SQL. Los datos son simulados y no pertenecen a ninguna empresa.</p>
   <div class="controles">
     <div class="filtros" id="filtros" role="group" aria-label="Canal de venta"></div>
     <div><label for="periodo">Periodo</label>
@@ -161,19 +161,21 @@ ORDER BY mes</code></pre>
       <figcaption>Importe por categoría</figcaption>
       <div id="g-cat" class="barras"></div>
     </figure>
+    <table id="tabla">
+      <caption>Ventas por región</caption>
+      <thead><tr>
+        <th scope="col"><button type="button" data-col="region">Región</button></th>
+        <th scope="col"><button type="button" data-col="ventas">Ventas</button></th>
+        <th scope="col"><button type="button" data-col="importe">Importe</button></th>
+        <th scope="col"><button type="button" data-col="ticket">Ticket</button></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
   </div>
-  <table id="tabla">
-    <caption>Ventas por región</caption>
-    <thead><tr>
-      <th scope="col"><button type="button" data-col="region">Región</button></th>
-      <th scope="col"><button type="button" data-col="ventas">Ventas</button></th>
-      <th scope="col"><button type="button" data-col="importe">Importe</button></th>
-      <th scope="col"><button type="button" data-col="ticket">Ticket</button></th>
-    </tr></thead>
-    <tbody></tbody>
-  </table>
-  <p class="acciones"><button class="boton" type="button" id="csv" data-descarga>Descargar datos en CSV</button> <span class="estado-descarga" role="status"></span></p>
-  <pre class="consulta" tabindex="0" aria-label="Consulta SQL del tablero"><code id="sql"></code></pre>
+  <div class="pie">
+    <pre class="consulta" tabindex="0" aria-label="Consulta SQL del tablero"><code id="sql"></code></pre>
+    <p><button class="boton" type="button" id="csv" data-descarga>Descargar CSV</button> <span class="estado-descarga" role="status"></span></p>
+  </div>
 </section>
 
 <section class="banda" id="experiencia">

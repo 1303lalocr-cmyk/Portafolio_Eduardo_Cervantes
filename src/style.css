@@ -67,7 +67,7 @@ figcaption{font-weight:600;margin-bottom:20px}
 .barras{display:grid;gap:24px}
 .barras p{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-variant-numeric:tabular-nums}
 .barras i{display:block;height:22px;margin-top:6px;width:calc(var(--v)*100%);background:var(--tinta)}
-table{width:100%;margin-top:52px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 caption{text-align:left;font-weight:600;margin-bottom:8px}
 th,td{padding:12px 0;border-bottom:1px solid var(--linea);text-align:right;font-weight:400}
 th:first-child{text-align:left}
@@ -77,10 +77,11 @@ thead button:hover{text-decoration:underline}
 [aria-sort] button{font-weight:600}
 [aria-sort] button::after{content:' ↑'}
 [aria-sort=descending] button::after{content:' ↓'}
-#tablero .acciones{margin-top:28px}
 .estado-descarga{font-weight:600}
 .estado-descarga:empty{display:none}
-.consulta{margin-top:36px;padding:26px;background:var(--gris)}
+.pie{margin-top:36px}
+.pie p{margin-top:16px}
+.consulta{padding:26px;background:var(--gris)}
 
 .casos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:56px}
 .cifra{font-size:clamp(60px,9vw,120px);font-weight:500;letter-spacing:-.05em;line-height:1}
@@ -153,4 +154,53 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;pa
   .cifras{gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .cifras div:first-child{grid-column:1/-1}
   .cifras dd{font-size:34px}
+}
+/* Laptop y escritorio: casos y tablero caben completos en una pantalla */
+@media(min-width:1000px){
+  #casos,#tablero{scroll-margin-top:-16px;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 72px);padding-block:clamp(24px,4.5vh,72px)}
+  #casos h2,#tablero h2{font-size:clamp(30px,5vh,48px)}
+  #casos .intro,#tablero .intro{margin-top:clamp(8px,1.4vh,18px);max-width:none}
+  .casos{margin-top:clamp(18px,4vh,52px);gap:clamp(32px,4vw,64px)}
+  .cifra{font-size:clamp(52px,11vh,116px)}
+  .casos h3{margin-top:clamp(2px,1vh,12px);font-size:22px}
+  .casos dl div{margin-top:clamp(8px,1.7vh,18px);padding-top:clamp(8px,1.5vh,14px)}
+  .casos dl,#tablero table,#tablero figure{font-size:16px;line-height:1.45}
+  .controles{margin-top:clamp(12px,2.4vh,28px)}
+  .controles>div:last-child{display:flex;align-items:center;gap:12px}
+  .controles label{margin:0}
+  .controles select{width:auto;min-height:46px;padding-block:8px}
+  .cifras{margin-top:clamp(10px,2.4vh,28px)}
+  .cifras dd{font-size:clamp(30px,5.4vh,52px)}
+  .graficas{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,3vw,52px);margin-top:clamp(12px,2.6vh,32px)}
+  figcaption,caption{margin-bottom:clamp(6px,1.2vh,14px)}
+  .columnas{height:clamp(190px,34vh,340px);gap:clamp(3px,.6vw,10px)}
+  .barras{gap:clamp(8px,1.8vh,22px)}
+  .barras p{font-size:15px}
+  .barras i{height:clamp(12px,2.2vh,22px);margin-top:3px}
+  #tablero th,#tablero td{padding-block:clamp(4px,1vh,11px)}
+  #tablero thead th{padding:0}
+  #tablero thead button{min-height:34px}
+  .pie{display:flex;align-items:center;gap:24px;margin-top:clamp(12px,2.4vh,32px)}
+  .pie p{flex:none;margin:0}
+  .pie .estado-descarga{display:block;max-width:240px;font-size:14px;margin-top:6px}
+  .pie .estado-descarga:empty{display:none}
+  .consulta{flex:1;padding:12px 16px;white-space:normal}
+}
+@media(min-width:1000px) and (max-height:710px){
+  #casos,#tablero{padding-block:14px}
+  #tablero h2{font-size:28px}
+  #tablero .intro{margin-top:4px;font-size:16px}
+  .controles{margin-top:10px}
+  .filtros button,.controles select{min-height:40px;padding-block:4px}
+  .cifras{margin-top:8px}
+  .cifras div{display:flex;align-items:baseline;gap:12px}
+  .cifras dd{font-size:30px}
+  .graficas{margin-top:10px}
+  .columnas{height:clamp(170px,30vh,215px)}
+  #tablero table{font-size:15px;line-height:1.35}
+  #tablero th,#tablero td{padding-block:4px}
+  #tablero thead button{min-height:28px}
+  .pie{margin-top:12px}
+  .pie .boton{min-height:42px}
+  .consulta{padding-block:9px}
 }
