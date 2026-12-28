@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduardo Cervantes Romero | Analista de datos y BI en CDMX</title>
+<meta name="claude:search" content="Portafolio web de un analista de datos y Business Intelligence en Ciudad de México. Una escena 3D de bloques de concreto pasa del desorden a una gráfica al bajar por la página. Incluye un tablero interactivo con datos simulados, experiencia, habilidades, formación y formulario de contacto.">
+<meta name="description" content="Analista de datos en Ciudad de México. SQL Server, Tableau, Power BI y Excel para retail, consumo y B2B. Estudia ingeniería de software. Experiencia y contacto.">
+<meta name="author" content="Eduardo Cervantes Romero">
+<meta name="theme-color" content="#d8d8d4">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Eduardo Cervantes Romero, analista de datos y BI">
+<meta property="og:description" content="SQL Server, Tableau, Power BI y Excel para retail, consumo y B2B. Ciudad de México.">
+<!--seo-->
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "name": "Portafolio de Eduardo Cervantes Romero",
+  "inLanguage": "es-MX",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Eduardo Cervantes Romero",
+    "alternateName": "Eduardo Cervantes",
+    "jobTitle": "Analista de datos",
+    "description": "Analista de datos y Business Intelligence en Ciudad de México, con experiencia en retail, gran consumo y B2B. Estudia ingeniería de software.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ciudad de México", "addressCountry": "MX" },
+    "knowsLanguage": ["es", "en"],
+    "knowsAbout": ["Análisis de datos", "Business Intelligence", "SQL Server", "ETL", "Tableau", "Power BI", "Excel avanzado", "Power Query", "Modelado de datos", "Indicadores KPI", "Ingeniería de software"]
+  }
+}
+</script>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+
+<header>
+  <a href="#inicio">Eduardo Cervantes</a>
+  <nav aria-label="Principal">
+    <a href="#casos">Casos</a>
+    <a href="#tablero">Tablero</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#habilidades">Habilidades</a>
+    <a class="boton" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="historia" id="inicio">
+  <div class="fondo" aria-hidden="true"><div class="escena">
+    <canvas id="lienzo"></canvas>
+    <div id="rotulos"></div>
+    <noscript><img src="./escena.webp" alt=""></noscript>
+  </div></div>
+
+  <section class="paso portada">
+    <div>
+      <h1>Eduardo Cervantes Romero</h1>
+      <p class="guia">Analista de datos y Business Intelligence en Ciudad de México. Convierto registros dispersos en tableros que ayudan a decidir, con SQL Server, Tableau, Power BI y Excel. Ahora estudio ingeniería de software.</p>
+      <p class="acciones"><a class="boton" href="#contacto">Escríbeme</a> <a href="./cv-eduardo-cervantes.pdf" download data-descarga>Descargar CV en PDF</a></p>
+      <p class="estado-descarga" role="status"></p>
+      <p class="nota">Cada bloque es una venta simulada. Los amarillos tienen un error. Baja para ordenarlos.</p>
+    </div>
+  </section>
+
+  <section class="paso">
+    <div>
+      <h2>Primero, encontrar lo que está mal</h2>
+      <p>De 1,200 registros, 45 están duplicados y 28 no tienen importe. En una tabla ordenada saltan a la vista. En un reporte ya armado, no.</p>
+      <pre tabindex="0" aria-label="Consulta SQL de limpieza"><code>WITH numeradas AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY folio ORDER BY id) AS copia
+  FROM ventas
+), limpias AS (
+  SELECT * FROM numeradas
+  WHERE copia = 1 AND importe IS NOT NULL
+)</code></pre>
+    </div>
+  </section>
+
+  <section class="paso">
+    <div>
+      <h2>Después, agrupar por lo que se pregunta</h2>
+      <p>Quedan 1,127 ventas confiables. Agrupadas por canal, Autoservicio reúne 418, más que ningún otro.</p>
+      <pre tabindex="0" aria-label="Consulta SQL por canal"><code>SELECT canal, COUNT(*) AS ventas
+FROM limpias
+GROUP BY canal
+ORDER BY ventas DESC</code></pre>
+    </div>
+  </section>
+
+  <section class="paso">
+    <div>
+      <h2>Al final, una respuesta que se ve</h2>
+      <p>Las mismas ventas, ahora por mes. Noviembre, en verde, es el mejor mes, con 164. Ese es el dato que alguien necesita para planear inventario o campañas.</p>
+      <pre tabindex="0" aria-label="Consulta SQL por mes"><code>SELECT mes, COUNT(*) AS ventas
+FROM limpias
+GROUP BY mes
+ORDER BY mes</code></pre>
+    </div>
+  </section>
+</div>
+
+<section class="banda negra" id="casos">
+  <h2>Casos de mi trabajo</h2>
+  <p class="intro">Mi trabajo empieza donde suele romperse el análisis: en la calidad del dato, la definición del indicador y la pregunta real del negocio.</p>
+  <div class="casos">
+    <article>
+      <p class="cifra">40 %</p>
+      <h3>Menos tiempo de análisis gerencial</h3>
+      <dl>
+        <div><dt>Reto</dt><dd>Dar a la gerencia una lectura rápida de ventas, campañas y operación.</dd></div>
+        <div><dt>Qué hice</dt><dd>Diseñé dashboards ejecutivos con los indicadores clave y automaticé los reportes que los acompañan.</dd></div>
+        <div><dt>Herramientas</dt><dd>Tableau, SQL y Excel avanzado</dd></div>
+      </dl>
+    </article>
+    <article>
+      <p class="cifra">30 %</p>
+      <h3>Menos errores de reporte manual</h3>
+      <dl>
+        <div><dt>Reto</dt><dd>Quitar los errores que aparecen al armar reportes a mano.</dd></div>
+        <div><dt>Qué hice</dt><dd>Escribí consultas de extracción, limpieza y transformación, y automaticé los reportes en SQL.</dd></div>
+        <div><dt>Herramientas</dt><dd>SQL Server, ETL y Excel avanzado</dd></div>
+      </dl>
+    </article>
+    <article>
+      <p class="cifra">25 %</p>
+      <h3>Más precisión en los indicadores</h3>
+      <dl>
+        <div><dt>Reto</dt><dd>Seguir campañas comerciales con información capturada en campo.</dd></div>
+        <div><dt>Qué hice</dt><dd>Implementé un sistema de seguimiento por campaña y coordiné usuarios, planes de trabajo y captura desde una app móvil.</dd></div>
+        <div><dt>Dónde</dt><dd>Inteligencia Avanzada, 2024 a 2025</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<section class="banda" id="tablero">
+  <h2>El tablero que sale de esos datos</h2>
+  <p class="intro">Elige canal y periodo: cambian las cifras, las gráficas, la tabla y la consulta SQL que las produce. Los datos son simulados y no pertenecen a ninguna empresa.</p>
+  <div class="controles">
+    <div class="filtros" id="filtros" role="group" aria-label="Canal de venta"></div>
+    <div><label for="periodo">Periodo</label>
+    <select id="periodo"><option value="12">Enero a diciembre</option><option value="6">Julio a diciembre</option><option value="3">Octubre a diciembre</option></select></div>
+  </div>
+  <dl class="cifras" aria-live="polite">
+    <div><dt>Importe</dt><dd id="k-importe">$662,884</dd></div>
+    <div><dt>Ventas</dt><dd id="k-ventas">1,127</dd></div>
+    <div><dt>Ticket promedio</dt><dd id="k-ticket">$588</dd></div>
+  </dl>
+  <div class="graficas">
+    <figure>
+      <figcaption>Importe por mes, en pesos. En verde, el mejor mes</figcaption>
+      <div id="g-mes" class="columnas" role="img"></div>
+    </figure>
+    <figure>
+      <figcaption>Importe por categoría</figcaption>
+      <div id="g-cat" class="barras"></div>
+    </figure>
+  </div>
+  <table id="tabla">
+    <caption>Ventas por región</caption>
+    <thead><tr>
+      <th scope="col"><button type="button" data-col="region">Región</button></th>
+      <th scope="col"><button type="button" data-col="ventas">Ventas</button></th>
+      <th scope="col"><button type="button" data-col="importe">Importe</button></th>
+      <th scope="col"><button type="button" data-col="ticket">Ticket</button></th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  <p class="acciones"><button class="boton" type="button" id="csv" data-descarga>Descargar datos en CSV</button> <span class="estado-descarga" role="status"></span></p>
+  <pre class="consulta" tabindex="0" aria-label="Consulta SQL del tablero"><code id="sql"></code></pre>
+</section>
+
+<section class="banda" id="experiencia">
+  <h2>Experiencia</h2>
+  <p class="intro">Antes de dedicarme a los datos pasé por tesorería, cobranza y calidad. Por eso entiendo lo que cuesta un número mal reportado y el trabajo de reconciliarlo después.</p>
+  <ol class="puestos">
+    <li>
+      <p>Mayo 2024 a septiembre 2025</p>
+      <div><h3>Analista de datos, Tableau y SQL</h3><p>Inteligencia Avanzada</p></div>
+      <p>Diseñé y administré dashboards en Tableau y reportes automatizados en Excel para indicadores comerciales y de marketing. Escribí las consultas SQL de extracción, limpieza y transformación (ETL). También coordiné planes de trabajo y la captura en campo desde una app móvil.</p>
+    </li>
+    <li>
+      <p>Junio 2019 a marzo 2024</p>
+      <div><h3>Analista de base de datos, BI</h3><p>Grupo CSI</p></div>
+      <p>Elaboré reportes ejecutivos y tableros de ventas, campañas y control operativo. Automaticé reportes y validé nóminas con SQL y hojas de cálculo. Participé en modelos de negocio basados en planeación de ventas y proyecciones de mercado.</p>
+    </li>
+    <li>
+      <p>Mayo a julio 2023</p>
+      <div><h3>Analista de base de datos, SQL</h3><p>Microformas</p></div>
+      <p>Di seguimiento a bases de clientes en SQL, preparé reportes ejecutivos y ejecuté secuencias automatizadas de actualización.</p>
+    </li>
+    <li>
+      <p>Diciembre 2017 a mayo 2019</p>
+      <div><h3>Analista de calidad</h3><p>ESCOTEL</p></div>
+      <p>Evalué la atención al cliente, diseñé métricas de desempeño e implementé planes de mejora.</p>
+    </li>
+    <li>
+      <p>Marzo a septiembre 2017</p>
+      <div><h3>Auxiliar de tesorería y finanzas</h3><p>Esperanza Corporativo</p></div>
+      <p>Planeé facturación, conciliación bancaria y propuestas de pago a proveedores.</p>
+    </li>
+    <li>
+      <p>Agosto 2016 a febrero 2017</p>
+      <div><h3>Supervisor de cobranza</h3><p>Consorcio Jurídico MGA</p></div>
+      <p>Diseñé estrategias de cobranza y di seguimiento a los pagos.</p>
+    </li>
+    <li>
+      <p>Abril 2014 a julio 2016</p>
+      <div><h3>Líder operativo</h3><p>Ivoice</p></div>
+      <p>Coordiné equipos de atención a clientes y cuidé los niveles de servicio.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="banda gris" id="habilidades">
+  <h2>Habilidades y herramientas</h2>
+  <dl class="habilidades">
+    <div><dt>Business Intelligence</dt><dd>Tableau, Power BI y Excel avanzado: dashboards, macros y Power Query</dd></div>
+    <div><dt>Bases de datos</dt><dd>SQL Server, ETL, modelado, validación y mantenimiento de bases</dd></div>
+    <div><dt>Análisis de datos</dt><dd>Limpieza y transformación, KPI, estadística y análisis predictivo básico</dd></div>
+    <div><dt>Inteligencia artificial</dt><dd>Diseño de prompts para análisis y para integrar IA en procesos</dd></div>
+    <div><dt>Gestión</dt><dd>Control de proyectos, indicadores de calidad, finanzas operativas y liderazgo de equipos</dd></div>
+    <div><dt>Sectores</dt><dd>Retail, gran consumo y canal B2B</dd></div>
+    <div><dt>Idiomas</dt><dd>Español nativo e inglés intermedio profesional, para lectura técnica y trabajo</dd></div>
+  </dl>
+</section>
+
+<section class="banda" id="formacion">
+  <h2>Formación</h2>
+  <div class="formacion">
+    <div>
+      <h3>Ingeniería de software</h3><p>En curso</p>
+      <h3>Ingeniería industrial y de sistemas</h3><p>Universidad Tecnológica de México (UNITEC)</p>
+    </div>
+    <ul>
+      <li>Desarrollo de aplicaciones con IA <span>The Big School</span></li>
+      <li>Excel: fórmulas, tablas dinámicas y dashboards <span>Udemy</span></li>
+      <li>Liderazgo en sistemas de calidad y estrategia <span>Escuela Europea de Excelencia</span></li>
+      <li>Gestión de riesgos en proyectos <span>EALDE Business School</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda negra" id="preguntas">
+  <h2>Lo que suelen preguntar al contratar</h2>
+  <dl class="preguntas">
+    <div><dt>¿Qué puestos te interesan?</dt><dd>Analista de datos, analista de BI y analista de bases de datos SQL. También proyectos de automatización de reportes.</dd></div>
+    <div><dt>¿Trabajas a distancia?</dt><dd>Sí. Trabajo en esquema híbrido en Ciudad de México o remoto.</dd></div>
+    <div><dt>¿Por qué estudias ingeniería de software?</dt><dd>Para construir las herramientas con las que se analizan los datos, además de usarlas.</dd></div>
+    <div><dt>¿Se puede ver un tablero de tus empleos anteriores?</dt><dd>Aquí no publico información de empresas. El <a href="#tablero">tablero de esta página</a> usa datos simulados para que puedas probarlo.</dd></div>
+  </dl>
+</section>
+
+<section class="banda gris" id="contacto">
+  <div class="contacto">
+    <div>
+      <h2>Cuéntame qué necesitas saber de tus datos</h2>
+      <p>Escríbeme por una vacante, un proyecto de BI o un reporte que hoy se hace a mano.</p>
+    </div>
+    <form id="forma" novalidate>
+      <p class="aviso" id="aviso" hidden>Vista previa: este formulario todavía no envía mensajes.</p>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="name" autocomplete="name" maxlength="100" required>
+      <label for="correo">Correo</label>
+      <input id="correo" name="email" type="email" autocomplete="email" maxlength="200" required>
+      <label for="empresa">Empresa (opcional)</label>
+      <input id="empresa" name="empresa" autocomplete="organization" maxlength="120">
+      <label for="motivo">Motivo</label>
+      <select id="motivo" name="motivo">
+        <option>Vacante</option><option>Proyecto de datos o BI</option><option>Otro</option>
+      </select>
+      <label for="mensaje">Mensaje</label>
+      <textarea id="mensaje" name="message" rows="5" maxlength="4000" required></textarea>
+      <label class="casilla" for="acepto"><input id="acepto" type="checkbox" required> Acepto que uses estos datos para responderme.</label>
+      <input class="trampa" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="boton" type="submit">Enviar mensaje</button>
+      <p id="estado" role="status"></p>
+      <p class="nota">El borrador se guarda solo en este navegador hasta que lo envías. El envío pasa por Web3Forms, un servicio de formularios.</p>
+      <noscript><p>El formulario necesita JavaScript.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Eduardo Cervantes Romero, Ciudad de México</p>
+  <p>Hecho con three.js, GSAP y HTML</p>
+  <a href="#inicio">Volver arriba</a>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
